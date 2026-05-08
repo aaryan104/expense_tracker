@@ -3,95 +3,71 @@
 {% block title %}Edit Expense{% endblock %}
 
 {% block header_title %}
-<div class="md:hidden ml-12">
-    <h1 class="text-xl font-semibold">Edit Expense</h1>
+<div class="lg:hidden ml-14">
+    <h1 class="text-xl font-bold">Edit Expense</h1>
 </div>
-<div class="hidden md:block">
-    <h1 class="text-2xl font-semibold">Edit Expense</h1>
+<div class="hidden lg:block">
+    <h1 class="text-2xl lg:text-3xl font-bold">Edit Expense</h1>
 </div>
 {% endblock %}
 
 {% block content %}
 <div class="max-w-2xl mx-auto animate-fade-in">
-    <div class="bg-dark rounded-2xl p-8">
-        <h2 class="text-2xl font-semibold mb-6">Edit Expense</h2>
+    <div class="bg-card rounded-2xl p-5 lg:p-8 border border-gray-700">
+        <h2 class="text-xl lg:text-2xl font-bold mb-6">Edit Expense</h2>
         
         <form method="POST" action="{{ url_for('expenses.edit_expense', expense_id=expense.id) }}">
             <!-- Category -->
-            <div class="mb-6">
-                <label class="block text-sm font-medium text-gray-300 mb-2">
-                    <i class="fas fa-tag mr-2 text-primary"></i>Category
+            <div class="mb-5 lg:mb-6">
+                <label class="block text-xs lg:text-sm font-medium text-gray-300 mb-1 lg:mb-2">
+                    Category <span class="text-red-400">*</span>
                 </label>
-                <select name="category" required class="w-full px-4 py-3 bg-darker border border-gray-700 rounded-lg focus:outline-none focus:border-primary text-white">
+                <select name="category_id" required class="w-full px-3 lg:px-4 py-2.5 lg:py-3 bg-darker border border-gray-600 rounded-xl focus:outline-none focus:border-primary text-white text-sm lg:text-base">
+                    <option value="">Select Category</option>
                     {% for cat in categories %}
-                    <option value="{{ cat.id }}" {% if cat.id == expense.category_id %}selected{% endif %}>{{ cat.icon }} {{ cat.name }}</option>
+                    <option value="{{ cat.id }}" {% if cat.id == expense.category_id|string %}selected{% endif %}>{{ cat.icon }} {{ cat.name }}</option>
                     {% endfor %}
                 </select>
             </div>
             
             <!-- Amount -->
-            <div class="mb-6">
-                <label class="block text-sm font-medium text-gray-300 mb-2">
-                    <i class="fas fa-dollar-sign mr-2 text-primary"></i>Amount
+            <div class="mb-5 lg:mb-6">
+                <label class="block text-xs lg:text-sm font-medium text-gray-300 mb-1 lg:mb-2">
+                    Amount <span class="text-red-400">*</span>
                 </label>
-                <input 
-                    type="number" 
-                    name="amount" 
-                    step="0.01" 
-                    min="0.01" 
-                    required
-                    value="{{ expense.amount }}"
-                    class="w-full px-4 py-3 bg-darker border border-gray-700 rounded-lg focus:outline-none focus:border-primary text-white"
-                    placeholder="0.00"
-                >
+                <input type="number" name="amount" step="0.01" min="0" required value="{{ expense.amount }}" class="w-full px-3 lg:px-4 py-2.5 lg:py-3 bg-darker border border-gray-600 rounded-xl focus:outline-none focus:border-primary text-white text-sm lg:text-base">
             </div>
             
             <!-- Description -->
-            <div class="mb-6">
-                <label class="block text-sm font-medium text-gray-300 mb-2">
-                    <i class="fas fa-pen mr-2 text-primary"></i>Description
+            <div class="mb-5 lg:mb-6">
+                <label class="block text-xs lg:text-sm font-medium text-gray-300 mb-1 lg:mb-2">
+                    Description
                 </label>
-                <input 
-                    type="text" 
-                    name="description"
-                    value="{{ expense.description or '' }}"
-                    class="w-full px-4 py-3 bg-darker border border-gray-700 rounded-lg focus:outline-none focus:border-primary text-white"
-                    placeholder="What was this expense for?"
-                >
+                <input type="text" name="description" value="{{ expense.description or '' }}" placeholder="What did you spend on?" class="w-full px-3 lg:px-4 py-2.5 lg:py-3 bg-darker border border-gray-600 rounded-xl focus:outline-none focus:border-primary text-white text-sm lg:text-base">
             </div>
             
             <!-- Date -->
-            <div class="mb-6">
-                <label class="block text-sm font-medium text-gray-300 mb-2">
-                    <i class="fas fa-calendar mr-2 text-primary"></i>Date
+            <div class="mb-5 lg:mb-6">
+                <label class="block text-xs lg:text-sm font-medium text-gray-300 mb-1 lg:mb-2">
+                    Date <span class="text-red-400">*</span>
                 </label>
-                <input 
-                    type="date" 
-                    name="date"
-                    value="{{ expense.date.strftime('%Y-%m-%d') if expense.date else '' }}"
-                    class="w-full px-4 py-3 bg-darker border border-gray-700 rounded-lg focus:outline-none focus:border-primary text-white"
-                >
+                <input type="date" name="date" required value="{{ expense.date.strftime('%Y-%m-%d') if expense.date else '' }}" class="w-full px-3 lg:px-4 py-2.5 lg:py-3 bg-darker border border-gray-600 rounded-xl focus:outline-none focus:border-primary text-white text-sm lg:text-base">
             </div>
             
             <!-- Notes -->
-            <div class="mb-6">
-                <label class="block text-sm font-medium text-gray-300 mb-2">
-                    <i class="fas fa-sticky-note mr-2 text-primary"></i>Notes (Optional)
+            <div class="mb-5 lg:mb-6">
+                <label class="block text-xs lg:text-sm font-medium text-gray-300 mb-1 lg:mb-2">
+                    Notes
                 </label>
-                <textarea 
-                    name="notes" 
-                    rows="3"
-                    class="w-full px-4 py-3 bg-darker border border-gray-700 rounded-lg focus:outline-none focus:border-primary text-white resize-none"
-                    placeholder="Add any additional notes..."
-                >{{ expense.notes or '' }}</textarea>
+                <textarea name="notes" rows="3" placeholder="Additional notes..." class="w-full px-3 lg:px-4 py-2.5 lg:py-3 bg-darker border border-gray-600 rounded-xl focus:outline-none focus:border-primary text-white resize-none text-sm lg:text-base">{{ expense.notes or '' }}</textarea>
             </div>
             
-            <!-- Buttons -->
-            <div class="flex items-center space-x-4">
-                <button type="submit" class="btn-gradient text-white px-8 py-3 rounded-lg flex-1">
+            <!-- Submit Button -->
+            <div class="flex flex-col sm:flex-row items-center space-y-3 sm:space-y-0 sm:space-x-4">
+                <button type="submit" class="flex-1 btn-gradient text-white px-6 py-3 rounded-xl font-medium text-sm lg:text-base">
                     <i class="fas fa-save mr-2"></i>Save Changes
                 </button>
-                <a href="{{ url_for('expenses.list_expenses') }}" class="px-8 py-3 bg-gray-700 text-white rounded-lg hover:bg-gray-600 transition-colors">
+                <a href="{{ url_for('expenses.list_expenses') }}" class="px-6 py-3 bg-gray-700 text-white rounded-xl hover:bg-gray-600 transition-colors text-center font-medium text-sm lg:text-base">
                     Cancel
                 </a>
             </div>

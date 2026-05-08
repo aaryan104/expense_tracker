@@ -13,12 +13,17 @@
             theme: {
                 extend: {
                     colors: {
-                        primary: '#6366f1',
-                        secondary: '#8b5cf6',
-                        accent: '#ec4899',
-                        dark: '#1e1e2e',
-                        darker: '#11111b',
-                        light: '#f8fafc'
+                        primary: '#4F46E5',
+                        primaryDark: '#4338CA',
+                        secondary: '#7C3AED',
+                        accent: '#DB2777',
+                        dark: '#1F2937',
+                        darker: '#111827',
+                        card: '#374151',
+                        light: '#F9FAFB',
+                        success: '#10B981',
+                        warning: '#F59E0B',
+                        danger: '#EF4444'
                     }
                 }
             }
@@ -32,25 +37,31 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <style>
         * {
             font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
         
         /* Custom scrollbar */
         ::-webkit-scrollbar {
-            width: 8px;
+            width: 6px;
+            height: 6px;
         }
         
         ::-webkit-scrollbar-track {
-            background: #1e1e2e;
+            background: #1F2937;
         }
         
         ::-webkit-scrollbar-thumb {
-            background: #6366f1;
-            border-radius: 4px;
+            background: #4F46E5;
+            border-radius: 3px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4338CA;
         }
         
         /* Animations */
@@ -64,50 +75,52 @@
             to { transform: translateX(0); }
         }
         
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         
         .animate-fade-in {
-            animation: fadeIn 0.5s ease-out;
+            animation: fadeIn 0.4s ease-out;
         }
         
         .animate-slide-in {
             animation: slideIn 0.3s ease-out;
         }
         
-        .animate-pulse {
-            animation: pulse 2s infinite;
+        .animate-slide-up {
+            animation: slideUp 0.4s ease-out;
         }
         
         /* Toast notifications */
         .toast {
             position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 9999;
-            padding: 16px 24px;
-            border-radius: 8px;
+            top: 16px;
+            right: 16px;
+            z-index: 10000;
+            padding: 16px 20px;
+            border-radius: 12px;
             color: white;
             font-weight: 500;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-            animation: slideIn 0.3s ease-out;
+            font-size: 14px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            animation: slideUp 0.3s ease-out;
+            max-width: 350px;
         }
         
-        .toast-success { background: linear-gradient(135deg, #10b981, #059669); }
-        .toast-error { background: linear-gradient(135deg, #ef4444, #dc2626); }
-        .toast-info { background: linear-gradient(135deg, #3b82f6, #2563eb); }
-        .toast-warning { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .toast-success { background: linear-gradient(135deg, #10B981, #059669); }
+        .toast-error { background: linear-gradient(135deg, #EF4444, #DC2626); }
+        .toast-info { background: linear-gradient(135deg, #3B82F6, #2563EB); }
+        .toast-warning { background: linear-gradient(135deg, #F59E0B, #D97706); }
         
         /* Loading spinner */
         .spinner {
-            border: 3px solid rgba(255,255,255,0.3);
-            border-top: 3px solid #6366f1;
+            border: 3px solid rgba(255,255,255,0.2);
+            border-top: 3px solid #4F46E5;
             border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            animation: spin 1s linear infinite;
+            width: 36px;
+            height: 36px;
+            animation: spin 0.9s linear infinite;
         }
         
         @keyframes spin {
@@ -117,7 +130,7 @@
         
         /* Gradient text */
         .gradient-text {
-            background: linear-gradient(135deg, #6366f1, #ec4899);
+            background: linear-gradient(135deg, #4F46E5, #DB2777);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -125,29 +138,30 @@
         
         /* Card hover effect */
         .card-hover {
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
         
         .card-hover:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(79, 70, 229, 0.15);
         }
         
         /* Sidebar */
         .sidebar {
-            background: linear-gradient(180deg, #1e1e2e 0%, #11111b 100%);
+            background: linear-gradient(180deg, #1F2937 0%, #111827 100%);
+            backdrop-filter: blur(10px);
         }
         
         /* Button gradient */
         .btn-gradient {
-            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            background: linear-gradient(135deg, #4F46E5, #7C3AED);
             transition: all 0.3s ease;
         }
         
         .btn-gradient:hover {
-            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            background: linear-gradient(135deg, #7C3AED, #DB2777);
             transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+            box-shadow: 0 8px 16px rgba(79, 70, 229, 0.3);
         }
         
         /* Mobile menu */
@@ -155,38 +169,64 @@
             display: none;
         }
         
-        @media (max-width: 768px) {
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 90;
+            backdrop-filter: blur(4px);
+        }
+        
+        .sidebar-overlay.open {
+            display: block;
+        }
+        
+        @media (max-width: 1024px) {
             .sidebar {
                 position: fixed;
-                left: -100%;
+                left: 0;
                 top: 0;
                 height: 100%;
-                width: 80%;
-                z-index: 50;
-                transition: left 0.3s ease;
+                width: 280px;
+                z-index: 100;
+                transform: translateX(-100%);
+                transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             }
             
             .sidebar.open {
-                left: 0;
+                transform: translateX(0);
             }
             
             .mobile-menu {
                 display: block;
             }
-            
-            .sidebar-overlay {
-                display: none;
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background: rgba(0,0,0,0.5);
-                z-index: 40;
+        }
+        
+        /* Responsive improvements */
+        @media (max-width: 640px) {
+            .toast {
+                left: 16px;
+                right: 16px;
+                max-width: none;
             }
-            
-            .sidebar-overlay.open {
-                display: block;
+        }
+        
+        /* Touch-friendly buttons */
+        @media (max-width: 1024px) {
+            button, a {
+                min-height: 44px;
+                min-width: 44px;
+            }
+        }
+        
+        /* Form inputs mobile */
+        @media (max-width: 640px) {
+            input, select, textarea {
+                font-size: 16px !important;
             }
         }
     </style>
@@ -204,17 +244,23 @@
                 </div>
                 <script>
                     setTimeout(() => {
-                        document.getElementById('toast-{{ loop.index }}').style.display = 'none';
-                    }, 5000);
+                        const toast = document.getElementById('toast-{{ loop.index }}');
+                        if (toast) {
+                            toast.style.opacity = '0';
+                            toast.style.transform = 'translateY(-10px)';
+                            toast.style.transition = 'all 0.3s ease';
+                            setTimeout(() => toast.style.display = 'none', 300);
+                        }
+                    }, 4000);
                 </script>
             {% endfor %}
         {% endif %}
     {% endwith %}
     
     <!-- Mobile menu button -->
-    <div class="mobile-menu fixed top-4 left-4 z-50 md:hidden">
-        <button id="menu-toggle" class="p-2 bg-dark rounded-lg shadow-lg">
-            <i class="fas fa-bars text-xl"></i>
+    <div class="mobile-menu fixed top-4 left-4 z-[110] lg:hidden">
+        <button id="menu-toggle" class="p-3 bg-card rounded-xl shadow-lg border border-gray-600 hover:border-primary transition-colors">
+            <i class="fas fa-bars text-lg text-white"></i>
         </button>
     </div>
     
@@ -222,73 +268,73 @@
     <div class="sidebar-overlay" id="sidebar-overlay"></div>
     
     <!-- Sidebar -->
-    <aside class="sidebar fixed left-0 top-0 h-full w-64 p-6 shadow-2xl md:translate-x-0" id="sidebar">
+    <aside class="sidebar fixed left-0 top-0 h-full w-72 p-5 shadow-2xl -translate-x-full lg:translate-x-0" id="sidebar">
         <!-- Logo -->
-        <div class="flex items-center space-x-3 mb-10">
-            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                <i class="fas fa-wallet text-white"></i>
+        <div class="flex items-center space-x-3 mb-8 pt-2">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg">
+                <i class="fas fa-wallet text-white text-lg"></i>
             </div>
             <span class="text-xl font-bold gradient-text">Expense Tracker</span>
         </div>
         
         <!-- Navigation -->
-        <nav class="space-y-2">
-            <a href="{{ url_for('dashboard.index') }}" class="flex items-center space-x-3 px-4 py-3 rounded-lg transition-all hover:bg-primary/20 {% if request.endpoint == 'dashboard.index' %}bg-primary/20 text-primary{% else %}text-gray-300{% endif %}">
-                <i class="fas fa-home w-5"></i>
+        <nav class="space-y-1">
+            <a href="{{ url_for('dashboard.index') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl transition-all hover:bg-primary/20 {% if request.endpoint == 'dashboard.index' %}bg-primary/20 text-primary font-semibold{% else %}text-gray-300{% endif %}">
+                <i class="fas fa-home w-5 text-center"></i>
                 <span>Dashboard</span>
             </a>
             
-            <a href="{{ url_for('expenses.list_expenses') }}" class="flex items-center space-x-3 px-4 py-3 rounded-lg transition-all hover:bg-primary/20 {% if request.endpoint and 'expenses' in request.endpoint %}bg-primary/20 text-primary{% else %}text-gray-300{% endif %}">
-                <i class="fas fa-receipt w-5"></i>
+            <a href="{{ url_for('expenses.list_expenses') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl transition-all hover:bg-primary/20 {% if request.endpoint and 'expenses' in request.endpoint %}bg-primary/20 text-primary font-semibold{% else %}text-gray-300{% endif %}">
+                <i class="fas fa-receipt w-5 text-center"></i>
                 <span>Expenses</span>
             </a>
             
-            <a href="{{ url_for('expenses.add_expense') }}" class="flex items-center space-x-3 px-4 py-3 rounded-lg transition-all hover:bg-primary/20 text-gray-300">
-                <i class="fas fa-plus-circle w-5"></i>
+            <a href="{{ url_for('expenses.add_expense') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl transition-all hover:bg-primary/20 text-gray-300">
+                <i class="fas fa-plus-circle w-5 text-center"></i>
                 <span>Add Expense</span>
             </a>
             
-            <a href="{{ url_for('analytics.index') }}" class="flex items-center space-x-3 px-4 py-3 rounded-lg transition-all hover:bg-primary/20 {% if request.endpoint and 'analytics' in request.endpoint %}bg-primary/20 text-primary{% else %}text-gray-300{% endif %}">
-                <i class="fas fa-chart-pie w-5"></i>
+            <a href="{{ url_for('analytics.index') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl transition-all hover:bg-primary/20 {% if request.endpoint and 'analytics' in request.endpoint %}bg-primary/20 text-primary font-semibold{% else %}text-gray-300{% endif %}">
+                <i class="fas fa-chart-pie w-5 text-center"></i>
                 <span>Analytics</span>
             </a>
             
-            <a href="{{ url_for('analytics.prediction') }}" class="flex items-center space-x-3 px-4 py-3 rounded-lg transition-all hover:bg-primary/20 text-gray-300">
-                <i class="fas fa-brain w-5"></i>
+            <a href="{{ url_for('analytics.prediction') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl transition-all hover:bg-primary/20 text-gray-300">
+                <i class="fas fa-brain w-5 text-center"></i>
                 <span>Predictions</span>
             </a>
             
-            <a href="{{ url_for('profile.index') }}" class="flex items-center space-x-3 px-4 py-3 rounded-lg transition-all hover:bg-primary/20 {% if request.endpoint and 'profile' in request.endpoint %}bg-primary/20 text-primary{% else %}text-gray-300{% endif %}">
-                <i class="fas fa-user w-5"></i>
+            <a href="{{ url_for('profile.index') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl transition-all hover:bg-primary/20 {% if request.endpoint and 'profile' in request.endpoint %}bg-primary/20 text-primary font-semibold{% else %}text-gray-300{% endif %}">
+                <i class="fas fa-user w-5 text-center"></i>
                 <span>Profile</span>
             </a>
         </nav>
         
         <!-- Logout -->
-        <div class="absolute bottom-6 left-6 right-6">
-            <a href="{{ url_for('auth.logout') }}" class="flex items-center space-x-3 px-4 py-3 rounded-lg transition-all hover:bg-red-500/20 text-gray-300 hover:text-red-400">
-                <i class="fas fa-sign-out-alt w-5"></i>
+        <div class="absolute bottom-5 left-5 right-5">
+            <a href="{{ url_for('auth.logout') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl transition-all hover:bg-red-500/20 text-gray-300 hover:text-red-400">
+                <i class="fas fa-sign-out-alt w-5 text-center"></i>
                 <span>Logout</span>
             </a>
         </div>
     </aside>
     
     <!-- Main Content -->
-    <main class="md:ml-64 p-6 md:p-8">
+    <main class="lg:ml-72 p-4 lg:p-8 min-h-screen">
         <!-- Header -->
-        <header class="flex items-center justify-between mb-8">
+        <header class="flex items-center justify-between mb-6 lg:mb-8">
             {% block header_title %}
-            <div class="md:hidden ml-12">
-                <h1 class="text-xl font-semibold">Dashboard</h1>
+            <div class="lg:hidden ml-14">
+                <h1 class="text-xl font-bold">Dashboard</h1>
             </div>
-            <div class="hidden md:block">
-                <h1 class="text-2xl font-semibold">Dashboard</h1>
+            <div class="hidden lg:block">
+                <h1 class="text-2xl lg:text-3xl font-bold">Dashboard</h1>
             </div>
             {% endblock %}
             
-            <div class="flex items-center space-x-4">
-                <span class="text-gray-400 hidden md:block">{{ current_user.username }}</span>
-                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+            <div class="flex items-center space-x-3 lg:space-x-4">
+                <span class="text-gray-400 text-sm lg:text-base hidden md:block">{{ current_user.username }}</span>
+                <div class="w-10 h-10 lg:w-11 lg:h-11 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg">
                     <i class="fas fa-user text-white"></i>
                 </div>
             </div>
@@ -304,19 +350,42 @@
         const sidebar = document.getElementById('sidebar');
         const sidebarOverlay = document.getElementById('sidebar-overlay');
         
+        function toggleSidebar() {
+            sidebar.classList.toggle('open');
+            sidebarOverlay.classList.toggle('open');
+            document.body.style.overflow = sidebar.classList.contains('open') ? 'hidden' : '';
+        }
+        
+        function closeSidebar() {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        
         if (menuToggle) {
-            menuToggle.addEventListener('click', () => {
-                sidebar.classList.toggle('open');
-                sidebarOverlay.classList.toggle('open');
-            });
+            menuToggle.addEventListener('click', toggleSidebar);
         }
         
         if (sidebarOverlay) {
-            sidebarOverlay.addEventListener('click', () => {
-                sidebar.classList.remove('open');
-                sidebarOverlay.classList.remove('open');
-            });
+            sidebarOverlay.addEventListener('click', closeSidebar);
         }
+        
+        // Close sidebar on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+                closeSidebar();
+            }
+        });
+        
+        // Close sidebar when clicking navigation links on mobile
+        const navLinks = sidebar.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 1024) {
+                    closeSidebar();
+                }
+            });
+        });
     </script>
     
     {% block extra_js %}{% endblock %}

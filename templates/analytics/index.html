@@ -3,11 +3,11 @@
 {% block title %}Analytics{% endblock %}
 
 {% block header_title %}
-<div class="md:hidden ml-12">
-    <h1 class="text-xl font-semibold">Analytics</h1>
+<div class="lg:hidden ml-14">
+    <h1 class="text-xl font-bold">Analytics</h1>
 </div>
-<div class="hidden md:block">
-    <h1 class="text-2xl font-semibold">Analytics</h1>
+<div class="hidden lg:block">
+    <h1 class="text-2xl lg:text-3xl font-bold">Analytics</h1>
 </div>
 {% endblock %}
 
@@ -15,25 +15,25 @@
 <style>
     .chart-container {
         position: relative;
-        height: 300px;
+        height: 280px;
     }
 </style>
 {% endblock %}
 
 {% block content %}
 <!-- Charts Grid -->
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8 animate-fade-in">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6 mb-4 lg:mb-6">
     <!-- Category Spending Pie Chart -->
-    <div class="bg-dark rounded-2xl p-6 card-hover">
-        <h3 class="text-xl font-semibold mb-4">Spending by Category</h3>
+    <div class="bg-card rounded-2xl p-4 lg:p-6 animate-fade-in border border-gray-700">
+        <h2 class="text-lg lg:text-xl font-bold mb-4">Category Spending</h2>
         <div class="chart-container">
             <canvas id="categoryChart"></canvas>
         </div>
     </div>
     
     <!-- Monthly Expenses Bar Chart -->
-    <div class="bg-dark rounded-2xl p-6 card-hover">
-        <h3 class="text-xl font-semibold mb-4">Monthly Expenses</h3>
+    <div class="bg-card rounded-2xl p-4 lg:p-6 animate-fade-in border border-gray-700">
+        <h2 class="text-lg lg:text-xl font-bold mb-4">Monthly Expenses</h2>
         <div class="chart-container">
             <canvas id="monthlyChart"></canvas>
         </div>
@@ -41,142 +41,151 @@
 </div>
 
 <!-- Spending Trends Line Chart -->
-<div class="bg-dark rounded-2xl p-6 animate-fade-in">
-    <h3 class="text-xl font-semibold mb-4">Spending Trends (Last 30 Days)</h3>
+<div class="bg-card rounded-2xl p-4 lg:p-6 animate-fade-in border border-gray-700">
+    <h2 class="text-lg lg:text-xl font-bold mb-4">Spending Trends</h2>
     <div class="chart-container">
         <canvas id="trendsChart"></canvas>
     </div>
 </div>
-{% endblock %}
 
-{% block extra_js %}
 <script>
-// Category Spending Pie Chart
-const categoryCtx = document.getElementById('categoryChart').getContext('2d');
-fetch('/analytics/api/category-spending')
-    .then(response => response.json())
-    .then(data => {
-        new Chart(categoryCtx, {
-            type: 'doughnut',
-            data: {
-                labels: data.labels,
-                datasets: [{
-                    data: data.data,
-                    backgroundColor: data.colors,
-                    borderWidth: 0
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        position: 'bottom',
-                        labels: {
-                            color: '#9ca3af',
-                            padding: 20
+    // Category Spending Pie Chart
+    fetch('/analytics/api/category-spending')
+        .then(response => response.json())
+        .then(data => {
+            const ctx = document.getElementById('categoryChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        data: data.values,
+                        backgroundColor: data.colors
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#9CA3AF',
+                                font: {
+                                    size: window.innerWidth < 640 ? 11 : 12
+                                }
+                            }
                         }
                     }
                 }
-            }
+            });
         });
-    });
 
-// Monthly Expenses Bar Chart
-const monthlyCtx = document.getElementById('monthlyChart').getContext('2d');
-fetch('/analytics/api/monthly-expenses')
-    .then(response => response.json())
-    .then(data => {
-        new Chart(monthlyCtx, {
-            type: 'bar',
-            data: {
-                labels: data.labels,
-                datasets: [{
-                    label: 'Expenses',
-                    data: data.data,
-                    backgroundColor: 'rgba(99, 102, 241, 0.8)',
-                    borderRadius: 8
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: false
-                    }
+    // Monthly Expenses Bar Chart
+    fetch('/analytics/api/monthly-expenses')
+        .then(response => response.json())
+        .then(data => {
+            const ctx = document.getElementById('monthlyChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: 'Expenses',
+                        data: data.values,
+                        backgroundColor: '#4F46E5'
+                    }]
                 },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        ticks: {
-                            color: '#9ca3af'
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                color: '#9CA3AF',
+                                font: {
+                                    size: window.innerWidth < 640 ? 10 : 12
+                                }
+                            },
+                            grid: {
+                                color: '#374151'
+                            }
                         },
-                        grid: {
-                            color: 'rgba(255, 255, 255, 0.1)'
+                        x: {
+                            ticks: {
+                                color: '#9CA3AF',
+                                font: {
+                                    size: window.innerWidth < 640 ? 10 : 12
+                                }
+                            },
+                            grid: {
+                                color: '#374151'
+                            }
                         }
                     },
-                    x: {
-                        ticks: {
-                            color: '#9ca3af'
-                        },
-                        grid: {
+                    plugins: {
+                        legend: {
                             display: false
                         }
                     }
                 }
-            }
+            });
         });
-    });
 
-// Spending Trends Line Chart
-const trendsCtx = document.getElementById('trendsChart').getContext('2d');
-fetch('/analytics/api/spending-trends')
-    .then(response => response.json())
-    .then(data => {
-        new Chart(trendsCtx, {
-            type: 'line',
-            data: {
-                labels: data.labels,
-                datasets: [{
-                    label: 'Daily Spending',
-                    data: data.data,
-                    borderColor: '#6366f1',
-                    backgroundColor: 'rgba(99, 102, 241, 0.1)',
-                    fill: true,
-                    tension: 0.4
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: false
-                    }
+    // Spending Trends Line Chart
+    fetch('/analytics/api/spending-trends')
+        .then(response => response.json())
+        .then(data => {
+            const ctx = document.getElementById('trendsChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: 'Spending',
+                        data: data.values,
+                        borderColor: '#4F46E5',
+                        backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
                 },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        ticks: {
-                            color: '#9ca3af'
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                color: '#9CA3AF',
+                                font: {
+                                    size: window.innerWidth < 640 ? 10 : 12
+                                }
+                            },
+                            grid: {
+                                color: '#374151'
+                            }
                         },
-                        grid: {
-                            color: 'rgba(255, 255, 255, 0.1)'
+                        x: {
+                            ticks: {
+                                color: '#9CA3AF',
+                                font: {
+                                    size: window.innerWidth < 640 ? 10 : 12
+                                }
+                            },
+                            grid: {
+                                color: '#374151'
+                            }
                         }
                     },
-                    x: {
-                        ticks: {
-                            color: '#9ca3af',
-                            maxTicksLimit: 10
-                        },
-                        grid: {
+                    plugins: {
+                        legend: {
                             display: false
                         }
                     }
                 }
-            }
+            });
         });
-    });
 </script>
 {% endblock %}

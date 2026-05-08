@@ -65,9 +65,10 @@ def internal_error(error):
 def index():
     """Root route redirects to login or dashboard"""
     from flask_login import current_user
+    from flask import redirect, url_for
     if current_user.is_authenticated:
-        return dashboard_bp.index()
-    return auth_bp.login()
+        return redirect(url_for('dashboard.index'))
+    return redirect(url_for('auth.login'))
 
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=5000)

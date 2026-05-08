@@ -3,79 +3,79 @@
 {% block title %}Dashboard{% endblock %}
 
 {% block header_title %}
-<div class="md:hidden ml-12">
-    <h1 class="text-xl font-semibold">Dashboard</h1>
+<div class="lg:hidden ml-14">
+    <h1 class="text-xl font-bold">Dashboard</h1>
 </div>
-<div class="hidden md:block">
-    <h1 class="text-2xl font-semibold">Dashboard</h1>
+<div class="hidden lg:block">
+    <h1 class="text-2xl lg:text-3xl font-bold">Dashboard</h1>
 </div>
 {% endblock %}
 
 {% block content %}
 <!-- Statistics Cards -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 animate-fade-in">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 mb-6 lg:mb-8 animate-fade-in">
     <!-- Total Expenses -->
-    <div class="bg-dark rounded-2xl p-6 card-hover">
+    <div class="bg-card rounded-2xl p-5 lg:p-6 card-hover border border-gray-700">
         <div class="flex items-center justify-between mb-4">
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500 to-pink-500 flex items-center justify-center">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500 to-pink-500 flex items-center justify-center shadow-lg">
                 <i class="fas fa-dollar-sign text-white text-xl"></i>
             </div>
-            <span class="text-gray-400 text-sm">Total</span>
+            <span class="text-gray-400 text-xs lg:text-sm font-medium">Total</span>
         </div>
-        <h3 class="text-3xl font-bold text-white mb-1">${{ "%.2f"|format(stats.total_expenses) }}</h3>
-        <p class="text-gray-400 text-sm">Total Expenses</p>
+        <h3 class="text-2xl lg:text-3xl font-bold text-white mb-1">${{ "%.2f"|format(stats.total_expenses) }}</h3>
+        <p class="text-gray-400 text-xs lg:text-sm">Total Expenses</p>
     </div>
     
     <!-- Monthly Expenses -->
-    <div class="bg-dark rounded-2xl p-6 card-hover">
+    <div class="bg-card rounded-2xl p-5 lg:p-6 card-hover border border-gray-700">
         <div class="flex items-center justify-between mb-4">
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center shadow-lg">
                 <i class="fas fa-calendar text-white text-xl"></i>
             </div>
-            <span class="text-gray-400 text-sm">This Month</span>
+            <span class="text-gray-400 text-xs lg:text-sm font-medium">This Month</span>
         </div>
-        <h3 class="text-3xl font-bold text-white mb-1">${{ "%.2f"|format(stats.month_expenses) }}</h3>
-        <p class="text-gray-400 text-sm">Monthly Expenses</p>
+        <h3 class="text-2xl lg:text-3xl font-bold text-white mb-1">${{ "%.2f"|format(stats.month_expenses) }}</h3>
+        <p class="text-gray-400 text-xs lg:text-sm">Monthly Expenses</p>
     </div>
     
     <!-- Remaining Budget -->
-    <div class="bg-dark rounded-2xl p-6 card-hover">
+    <div class="bg-card rounded-2xl p-5 lg:p-6 card-hover border border-gray-700">
         <div class="flex items-center justify-between mb-4">
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center shadow-lg">
                 <i class="fas fa-piggy-bank text-white text-xl"></i>
             </div>
-            <span class="text-gray-400 text-sm">Budget</span>
+            <span class="text-gray-400 text-xs lg:text-sm font-medium">Budget</span>
         </div>
-        <h3 class="text-3xl font-bold text-white mb-1">${{ "%.2f"|format(stats.remaining_budget) }}</h3>
-        <p class="text-gray-400 text-sm">Remaining Budget</p>
+        <h3 class="text-2xl lg:text-3xl font-bold text-white mb-1">${{ "%.2f"|format(stats.remaining_budget) }}</h3>
+        <p class="text-gray-400 text-xs lg:text-sm">Remaining Budget</p>
     </div>
     
     <!-- Transaction Count -->
-    <div class="bg-dark rounded-2xl p-6 card-hover">
+    <div class="bg-card rounded-2xl p-5 lg:p-6 card-hover border border-gray-700">
         <div class="flex items-center justify-between mb-4">
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center shadow-lg">
                 <i class="fas fa-receipt text-white text-xl"></i>
             </div>
-            <span class="text-gray-400 text-sm">Activity</span>
+            <span class="text-gray-400 text-xs lg:text-sm font-medium">Activity</span>
         </div>
-        <h3 class="text-3xl font-bold text-white mb-1">{{ stats.transaction_count }}</h3>
-        <p class="text-gray-400 text-sm">Recent Transactions</p>
+        <h3 class="text-2xl lg:text-3xl font-bold text-white mb-1">{{ stats.transaction_count }}</h3>
+        <p class="text-gray-400 text-xs lg:text-sm">Recent Transactions</p>
     </div>
 </div>
 
 <!-- Budget Progress -->
-<div class="bg-dark rounded-2xl p-6 mb-8 animate-fade-in">
-    <h2 class="text-xl font-semibold mb-6">Budget Progress</h2>
+<div class="bg-card rounded-2xl p-5 lg:p-6 mb-6 lg:mb-8 animate-fade-in border border-gray-700">
+    <h2 class="text-lg lg:text-xl font-bold mb-6">Budget Progress</h2>
     <div class="space-y-4">
         {% for item in budget_progress %}
-        <div class="flex items-center space-x-4">
-            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-2xl" style="background: {{ item.color }}20;">
+        <div class="flex items-center space-x-3 lg:space-x-4">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-2xl flex-shrink-0" style="background: {{ item.color }}20;">
                 {{ item.icon }}
             </div>
-            <div class="flex-1">
+            <div class="flex-1 min-w-0">
                 <div class="flex items-center justify-between mb-2">
-                    <span class="text-white font-medium">{{ item.category }}</span>
-                    <span class="text-gray-400 text-sm">${{ "%.2f"|format(item.spent) }} / ${{ "%.2f"|format(item.budget) }}</span>
+                    <span class="text-white font-medium text-sm lg:text-base truncate">{{ item.category }}</span>
+                    <span class="text-gray-400 text-xs lg:text-sm whitespace-nowrap">${{ "%.2f"|format(item.spent) }} / ${{ "%.2f"|format(item.budget) }}</span>
                 </div>
                 <div class="w-full bg-gray-700 rounded-full h-2">
                     <div class="h-2 rounded-full transition-all" style="width: {{ item.progress }}%; background: {{ item.color }};"></div>
@@ -85,35 +85,35 @@
         {% else %}
         <div class="text-center py-8 text-gray-400">
             <i class="fas fa-chart-line text-4xl mb-3"></i>
-            <p>No budget data available. Set up budgets to track your spending.</p>
+            <p class="text-sm lg:text-base">No budget data available. Set up budgets to track your spending.</p>
         </div>
         {% endfor %}
     </div>
 </div>
 
 <!-- Recent Transactions -->
-<div class="bg-dark rounded-2xl p-6 animate-fade-in">
+<div class="bg-card rounded-2xl p-5 lg:p-6 animate-fade-in border border-gray-700">
     <div class="flex items-center justify-between mb-6">
-        <h2 class="text-xl font-semibold">Recent Transactions</h2>
+        <h2 class="text-lg lg:text-xl font-bold">Recent Transactions</h2>
         <a href="{{ url_for('expenses.list_expenses') }}" class="text-primary hover:text-accent transition-colors text-sm font-medium">
             View All <i class="fas fa-arrow-right ml-1"></i>
         </a>
     </div>
     
-    <div class="space-y-4">
+    <div class="space-y-3 lg:space-y-4">
         {% for expense in recent_expenses %}
-        <div class="flex items-center justify-between p-4 bg-darker rounded-xl hover:bg-gray-800 transition-colors">
-            <div class="flex items-center space-x-4">
-                <div class="w-10 h-10 rounded-lg flex items-center justify-center text-2xl" style="background: {{ expense.category.color }}20;">
+        <div class="flex items-center justify-between p-4 bg-darker rounded-xl hover:bg-gray-700 transition-colors border border-gray-700">
+            <div class="flex items-center space-x-3 lg:space-x-4 flex-1 min-w-0">
+                <div class="w-10 h-10 rounded-lg flex items-center justify-center text-2xl flex-shrink-0" style="background: {{ expense.category.color }}20;">
                     {{ expense.category.icon }}
                 </div>
-                <div>
-                    <p class="text-white font-medium">{{ expense.description or expense.category.name }}</p>
-                    <p class="text-gray-400 text-sm">{{ expense.date.strftime('%b %d, %Y') if expense.date else 'N/A' }}</p>
+                <div class="min-w-0">
+                    <p class="text-white font-medium text-sm lg:text-base truncate">{{ expense.description or expense.category.name }}</p>
+                    <p class="text-gray-400 text-xs lg:text-sm">{{ expense.date.strftime('%b %d, %Y') if expense.date else 'N/A' }}</p>
                 </div>
             </div>
-            <div class="text-right">
-                <p class="text-white font-semibold">${{ "%.2f"|format(expense.amount) }}</p>
+            <div class="text-right flex-shrink-0 ml-2">
+                <p class="text-white font-semibold text-sm lg:text-base">${{ "%.2f"|format(expense.amount) }}</p>
                 <p class="text-gray-400 text-xs">{{ expense.category.name }}</p>
             </div>
         </div>
@@ -122,7 +122,7 @@
             <i class="fas fa-receipt text-5xl mb-4"></i>
             <p class="text-lg font-medium">No expenses yet</p>
             <p class="text-sm">Start tracking your expenses by adding your first transaction</p>
-            <a href="{{ url_for('expenses.add_expense') }}" class="inline-block mt-4 btn-gradient text-white px-6 py-2 rounded-lg">
+            <a href="{{ url_for('expenses.add_expense') }}" class="inline-block mt-4 btn-gradient text-white px-6 py-3 rounded-xl font-medium">
                 <i class="fas fa-plus mr-2"></i>Add Expense
             </a>
         </div>

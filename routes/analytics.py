@@ -8,7 +8,7 @@ from sqlalchemy import func, extract
 import pandas as pd
 import numpy as np
 
-analytics_bp = Blueprint('analytics', __name__)
+analytics_bp = Blueprint('analytics', __name__, url_prefix='/analytics')
 
 
 @analytics_bp.route('/')

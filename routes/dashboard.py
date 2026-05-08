@@ -7,7 +7,7 @@ from database import db
 from datetime import datetime, timedelta
 from sqlalchemy import func, extract
 
-dashboard_bp = Blueprint('dashboard', __name__)
+dashboard_bp = Blueprint('dashboard', __name__, url_prefix='/dashboard')
 
 
 @dashboard_bp.route('/')

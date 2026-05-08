@@ -3,53 +3,46 @@
 {% block title %}Budget Prediction{% endblock %}
 
 {% block header_title %}
-<div class="md:hidden ml-12">
-    <h1 class="text-xl font-semibold">Budget Prediction</h1>
+<div class="lg:hidden ml-14">
+    <h1 class="text-xl font-bold">Budget Prediction</h1>
 </div>
-<div class="hidden md:block">
-    <h1 class="text-2xl font-semibold">Budget Prediction</h1>
+<div class="hidden lg:block">
+    <h1 class="text-2xl lg:text-3xl font-bold">Budget Prediction</h1>
 </div>
 {% endblock %}
 
 {% block content %}
 <!-- Prediction Summary -->
-<div class="bg-dark rounded-2xl p-6 mb-6 animate-fade-in card-hover">
-    <h3 class="text-xl font-semibold mb-4">
+<div class="bg-card rounded-2xl p-5 lg:p-6 mb-4 lg:mb-6 animate-fade-in card-hover border border-gray-700">
+    <h3 class="text-lg lg:text-xl font-bold mb-4">
         <i class="fas fa-brain mr-2 text-primary"></i>Next Month's Expense Prediction
     </h3>
     
     <div class="flex items-center justify-between">
         <div>
-            <p class="text-gray-400 text-sm mb-1">{{ prediction.message }}</p>
-            <p class="text-4xl font-bold text-white">${{ "%.2f"|format(prediction.predicted_amount) }}</p>
-            <p class="text-gray-400 text-sm mt-2">
-                Confidence: <span class="text-primary font-semibold">{{ prediction.confidence }}%</span>
-            </p>
+            <p class="text-gray-400 text-xs lg:text-sm mb-1">Predicted Total</p>
+            <p class="text-3xl lg:text-4xl font-bold text-white">${{ "%.2f"|format(prediction.predicted_amount) }}</p>
         </div>
-        <div class="text-right">
-            <div class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium
-                {% if prediction.trend == 'increasing' %}bg-red-500/20 text-red-400
-                {% elif prediction.trend == 'decreasing' %}bg-green-500/20 text-green-400
-                {% else %}bg-blue-500/20 text-blue-400{% endif %}">
-                <i class="fas fa-{{ 'arrow-up' if prediction.trend == 'increasing' else 'arrow-down' if prediction.trend == 'decreasing' else 'minus' }} mr-2"></i>
-                {{ prediction.trend|capitalize }} trend
-            </div>
+        <div class="w-14 h-14 lg:w-16 lg:h-16 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg">
+            <i class="fas fa-chart-line text-xl lg:text-2xl text-white"></i>
         </div>
     </div>
 </div>
 
 <!-- Category Breakdown -->
 {% if prediction.category_breakdown %}
-<div class="bg-dark rounded-2xl p-6 mb-6 animate-fade-in">
-    <h3 class="text-xl font-semibold mb-4">Predicted Spending by Category</h3>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {% for cat_name, cat_data in prediction.category_breakdown.items() %}
-        <div class="bg-darker rounded-xl p-4">
-            <div class="flex items-center space-x-3 mb-2">
-                <span class="text-2xl">{{ cat_data.icon }}</span>
-                <span class="text-white font-medium">{{ cat_name }}</span>
+<div class="bg-card rounded-2xl p-5 lg:p-6 mb-4 lg:mb-6 animate-fade-in border border-gray-700">
+    <h3 class="text-lg lg:text-xl font-bold mb-4">Category Breakdown</h3>
+    <div class="space-y-2 lg:space-y-3">
+        {% for category_name, data in prediction.category_breakdown.items() %}
+        <div class="flex items-center justify-between p-3 bg-darker rounded-lg border border-gray-700">
+            <div class="flex items-center space-x-2 lg:space-x-3">
+                <div class="w-9 h-9 lg:w-10 lg:h-10 rounded-lg flex items-center justify-center text-lg lg:text-xl flex-shrink-0" style="background: {{ data.color }}20;">
+                    {{ data.icon }}
+                </div>
+                <span class="text-white font-medium text-sm lg:text-base">{{ category_name }}</span>
             </div>
-            <p class="text-2xl font-bold" style="color: {{ cat_data.color }};">${{ "%.2f"|format(cat_data.predicted) }}</p>
+            <span class="text-white font-semibold text-sm lg:text-base">${{ "%.2f"|format(data.predicted) }}</span>
         </div>
         {% endfor %}
     </div>
@@ -57,52 +50,45 @@
 {% endif %}
 
 <!-- Insights -->
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-fade-in">
-    <!-- Insights -->
-    <div class="bg-dark rounded-2xl p-6">
-        <h3 class="text-xl font-semibold mb-4">
-            <i class="fas fa-lightbulb mr-2 text-yellow-400"></i>Insights
-        </h3>
-        <div class="space-y-3">
-            {% for insight in insights.insights %}
-            <div class="flex items-start space-x-3 p-3 bg-darker rounded-lg">
-                <i class="fas fa-info-circle text-blue-400 mt-1"></i>
-                <p class="text-gray-300 text-sm">{{ insight }}</p>
-            </div>
-            {% else %}
-            <p class="text-gray-400 text-sm">Add more expenses to get personalized insights.</p>
-            {% endfor %}
+<div class="bg-card rounded-2xl p-5 lg:p-6 mb-4 lg:mb-6 animate-fade-in border border-gray-700">
+    <h3 class="text-lg lg:text-xl font-bold mb-4">Spending Insights</h3>
+    <div class="space-y-2">
+        {% for insight in insights.insights %}
+        <div class="flex items-start space-x-2 lg:space-x-3 p-3 bg-darker rounded-lg border border-gray-700">
+            <i class="fas fa-lightbulb text-yellow-400 mt-0.5 lg:mt-1 text-sm lg:text-base flex-shrink-0"></i>
+            <p class="text-gray-300 text-xs lg:text-sm">{{ insight }}</p>
         </div>
-    </div>
-    
-    <!-- Warnings -->
-    <div class="bg-dark rounded-2xl p-6">
-        <h3 class="text-xl font-semibold mb-4">
-            <i class="fas fa-exclamation-triangle mr-2 text-red-400"></i>Warnings
-        </h3>
-        <div class="space-y-3">
-            {% for warning in insights.warnings %}
-            <div class="flex items-start space-x-3 p-3 bg-darker rounded-lg border-l-4 border-red-500">
-                <i class="fas fa-exclamation-circle text-red-400 mt-1"></i>
-                <p class="text-gray-300 text-sm">{{ warning }}</p>
-            </div>
-            {% else %}
-            <p class="text-green-400 text-sm">No warnings at this time. Keep up the good work!</p>
-            {% endfor %}
-        </div>
+        {% else %}
+        <p class="text-gray-400 text-sm">Add more expenses to get personalized insights.</p>
+        {% endfor %}
     </div>
 </div>
 
-<!-- Recommendations -->
-<div class="bg-dark rounded-2xl p-6 mt-6 animate-fade-in">
-    <h3 class="text-xl font-semibold mb-4">
-        <i class="fas fa-magic mr-2 text-accent"></i>Recommendations
+<!-- Warnings -->
+{% if insights.warnings %}
+<div class="bg-card rounded-2xl p-5 lg:p-6 mb-4 lg:mb-6 animate-fade-in border border-red-500/30">
+    <h3 class="text-lg lg:text-xl font-bold mb-4 text-red-400">
+        <i class="fas fa-exclamation-triangle mr-2"></i>Warnings
     </h3>
-    <div class="space-y-3">
-        {% for recommendation in insights.recommendations %}
-        <div class="flex items-start space-x-3 p-3 bg-darker rounded-lg">
-            <i class="fas fa-check-circle text-green-400 mt-1"></i>
-            <p class="text-gray-300 text-sm">{{ recommendation }}</p>
+    <div class="space-y-2">
+        {% for warning in insights.warnings %}
+        <div class="flex items-start space-x-2 lg:space-x-3 p-3 bg-red-500/10 rounded-lg border border-red-500/20">
+            <i class="fas fa-exclamation-circle text-red-400 mt-0.5 lg:mt-1 text-sm lg:text-base flex-shrink-0"></i>
+            <p class="text-red-300 text-xs lg:text-sm">{{ warning }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Recommendations -->
+<div class="bg-card rounded-2xl p-5 lg:p-6 animate-fade-in border border-gray-700">
+    <h3 class="text-lg lg:text-xl font-bold mb-4">Recommendations</h3>
+    <div class="space-y-2">
+        {% for rec in insights.recommendations %}
+        <div class="flex items-start space-x-2 lg:space-x-3 p-3 bg-darker rounded-lg border border-gray-700">
+            <i class="fas fa-check-circle text-green-400 mt-0.5 lg:mt-1 text-sm lg:text-base flex-shrink-0"></i>
+            <p class="text-gray-300 text-xs lg:text-sm">{{ rec }}</p>
         </div>
         {% endfor %}
     </div>
